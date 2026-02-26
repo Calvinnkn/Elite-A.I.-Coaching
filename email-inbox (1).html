@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Inbox - Elite Athletics Coach</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .inbox {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .inbox-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--gray-light);
+        }
+
+        .inbox-header h2 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .email-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .email-item {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .email-item:hover {
+            background: var(--gray-light);
+        }
+
+        .email-item.unread {
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .email-from {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .email-subject {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .email-preview {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .email-time {
+            color: var(--gray);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .email-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+        }
+
+        .badge-new {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-important {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .email-full {
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .email-full-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .email-full-subject {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+
+        .email-full-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .email-full-body {
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        .reset-link-box {
+            background: var(--gray-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 24px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .reset-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .reset-link:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📧 Email Inbox (Demo)</h1>
+            <p>View all system emails sent to users - Password resets, account notifications, etc.</p>
+        </div>
+
+        <div id="emailListView">
+            <div class="inbox">
+                <div class="inbox-header">
+                    <h2>All Emails</h2>
+                </div>
+                <div class="email-list" id="emailList">
+                    <!-- Emails will be loaded here -->
+                </div>
+            </div>
+            <a href="login.html" class="btn-back">← Back to Login</a>
+        </div>
+
+        <div id="emailDetailView" style="display: none;">
+            <!-- Full email view will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Load and display emails
+        function loadEmails() {
+            const emails = JSON.parse(localStorage.getItem('systemEmails') || '[]');
+            const emailList = document.getElementById('emailList');
+            
+            if (emails.length === 0) {
+                emailList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No emails yet</h3>
+                        <p>System emails will appear here when users request password resets or create accounts.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort by timestamp, newest first
+            emails.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            emailList.innerHTML = emails.map((email, index) => `
+                <div class="email-item ${email.read ? '' : 'unread'}" onclick="viewEmail(${index})">
+                    <div class="email-from">
+                        From: ${email.from}
+                        ${!email.read ? '<span class="email-badge badge-new">New</span>' : ''}
+                        ${email.important ? '<span class="email-badge badge-important">Important</span>' : ''}
+                    </div>
+                    <div class="email-subject">${email.subject}</div>
+                    <div class="email-preview">${email.preview}</div>
+                    <div class="email-time">${formatTime(email.timestamp)}</div>
+                </div>
+            `).join('');
+        }
+
+        function viewEmail(index) {
+            const emails = JSON.parse(localStorage.getItem('systemEmails') || '[]');
+            emails.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            const email = emails[index];
+            
+            // Mark as read
+            email.read = true;
+            localStorage.setItem('systemEmails', JSON.stringify(emails));
+
+            document.getElementById('emailListView').style.display = 'none';
+            document.getElementById('emailDetailView').style.display = 'block';
+            document.getElementById('emailDetailView').innerHTML = `
+                <div class="email-full">
+                    <div class="email-full-header">
+                        <div class="email-full-subject">${email.subject}</div>
+                        <div class="email-full-meta">
+                            <div><strong>From:</strong> ${email.from}</div>
+                            <div><strong>To:</strong> ${email.to}</div>
+                            <div><strong>Date:</strong> ${formatTime(email.timestamp)}</div>
+                        </div>
+                    </div>
+                    <div class="email-full-body">${email.body}</div>
+                </div>
+                <button onclick="backToList()" class="btn-back">← Back to Inbox</button>
+            `;
+        }
+
+        function backToList() {
+            document.getElementById('emailListView').style.display = 'block';
+            document.getElementById('emailDetailView').style.display = 'none';
+            loadEmails();
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+
+            if (minutes < 1) return 'Just now';
+            if (minutes < 60) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+            if (hours < 24) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+            if (days < 7) return `${days} day${days > 1 ? 's' : ''} ago`;
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+        }
+
+        // Initialize
+        loadEmails();
+
+        // Refresh every 5 seconds to show new emails
+        setInterval(loadEmails, 5000);
+    </script>
+</body>
+</html>

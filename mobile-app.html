@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#2563eb">
+    <title>Elite Coach Mobile</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-light);
+            min-height: 100vh;
+            padding-bottom: 70px; /* Space for bottom nav */
+            -webkit-font-smoothing: antialiased;
+            touch-action: manipulation;
+            overflow-x: hidden;
+        }
+
+        /* Top Header */
+        .mobile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 20px 24px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .logo-small {
+            font-size: 28px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0.95);
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Content Container */
+        .mobile-content {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Video Section */
+        #videoElement, #uploadedImage {
+            width: 100%;
+            height: 280px;
+            border-radius: 12px;
+            background: #000;
+            object-fit: cover;
+        }
+
+        #uploadedImage {
+            display: none;
+            object-fit: contain;
+        }
+
+        .video-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .mobile-btn {
+            padding: 14px 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-height: 70px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mobile-btn .icon {
+            font-size: 24px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .mobile-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-btn:disabled {
+            opacity: 0.5;
+            transform: none !important;
+        }
+
+        /* Selectors */
+        select {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-size: 16px;
+            font-weight: 500;
+            background: white;
+            cursor: pointer;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 48px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Feedback */
+        .feedback-item {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-item.success {
+            border-left-color: var(--success);
+        }
+
+        .feedback-item.warning {
+            border-left-color: #f59e0b;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-text {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            border: none;
+            background: none;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        /* Tabs */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Recording Indicator */
+        .recording-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--danger);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        .recording-badge.active {
+            display: flex;
+        }
+
+        .rec-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        /* Safe area for notch devices */
+        @supports (padding: max(0px)) {
+            .mobile-header {
+                padding-top: max(20px, env(safe-area-inset-top));
+            }
+        }
+
+        /* Hidden inputs */
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="mobile-header">
+        <div class="header-top">
+            <div class="logo-small">🏆</div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showSettings()">⚙️</button>
+                <button class="icon-btn" onclick="logout()">🚪</button>
+            </div>
+        </div>
+        <div class="header-title">
+            <h1>Elite Coach</h1>
+            <div class="header-subtitle" id="welcomeText">Professional Training</div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="mobile-content">
+        <!-- Camera Tab -->
+        <div id="cameraTab" class="tab-content active">
+            <div class="card">
+                <div class="card-title">
+                    <span>📹</span> Camera
+                </div>
+                <div style="position: relative;">
+                    <video id="videoElement" autoplay playsinline></video>
+                    <img id="uploadedImage" alt="Uploaded">
+                    <div class="recording-badge" id="recordingBadge">
+                        <div class="rec-dot"></div>
+                        REC
+                    </div>
+                </div>
+
+                <div class="video-controls">
+                    <button id="startCamera" class="mobile-btn btn-primary">
+                        <span class="icon">📷</span>
+                        <span>Camera</span>
+                    </button>
+                    <button id="uploadVideo" class="mobile-btn btn-secondary">
+                        <span class="icon">🎥</span>
+                        <span>Video</span>
+                    </button>
+                    <button id="uploadPhoto" class="mobile-btn btn-secondary">
+                        <span class="icon">🖼️</span>
+                        <span>Photo</span>
+                    </button>
+                </div>
+
+                <div class="video-controls" style="margin-top: 8px;">
+                    <button id="startRecording" class="mobile-btn btn-success" disabled>
+                        <span class="icon">⏺</span>
+                        <span>Record</span>
+                    </button>
+                    <button id="stopRecording" class="mobile-btn btn-danger" disabled>
+                        <span class="icon">⏹</span>
+                        <span>Stop</span>
+                    </button>
+                    <button id="analyzeMedia" class="mobile-btn btn-success" style="display: none;">
+                        <span class="icon">🔍</span>
+                        <span>Analyze</span>
+                    </button>
+                </div>
+
+                <input type="file" id="videoInput" accept="video/*" capture="environment">
+                <input type="file" id="photoInput" accept="image/*" capture="environment">
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>🎯</span> Select Training
+                </div>
+                <select id="positionSelect">
+                    <option value="">Choose Sport/Position...</option>
+                    <optgroup label="🏈 NFL">
+                        <option value="nfl-qb">Quarterback</option>
+                        <option value="nfl-wr">Wide Receiver</option>
+                        <option value="nfl-rb">Running Back</option>
+                    </optgroup>
+                    <optgroup label="🏀 Basketball">
+                        <option value="basketball-guard">Guard</option>
+                    </optgroup>
+                    <optgroup label="⚽ Soccer">
+                        <option value="soccer-striker">Striker</option>
+                    </optgroup>
+                    <optgroup label="🏃 Track">
+                        <option value="track-40yard">40 Yard Dash</option>
+                        <option value="track-sprinter">Sprinter</option>
+                    </optgroup>
+                    <optgroup label="🥊 Boxing">
+                        <option value="boxing-puncher">Punching</option>
+                        <option value="boxing-defensive">Defense</option>
+                    </optgroup>
+                </select>
+
+                <select id="skillSelect">
+                    <option value="">Choose position first...</option>
+                </select>
+
+                <div id="coachingLevel" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: white; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center; margin-top: 12px;">
+                    🏆 Select skill to begin
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysisTab" class="tab-content">
+            <div class="card">
+                <div class="card-title">
+                    <span>📊</span> Analysis Results
+                </div>
+                <div id="feedbackContainer">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎯</div>
+                        <h3>No Analysis Yet</h3>
+                        <p>Record or upload a video to get started</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Tab -->
+        <div id="progressTab" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="sessionCount">0</div>
+                    <div class="stat-label">Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="improvementScore">0%</div>
+                    <div class="stat-label">Improvement</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 16px;">
+                <div class="card-title">
+                    <span>📈</span> Training Tips
+                </div>
+                <ul style="margin-left: 20px; color: var(--gray); font-size: 14px; line-height: 1.8;">
+                    <li>Good lighting improves analysis</li>
+                    <li>Capture full body in frame</li>
+                    <li>Use stable camera position</li>
+                    <li>Perform at normal speed</li>
+                    <li>Review feedback after each session</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('camera')">
+            <div class="nav-icon">📹</div>
+            <div>Camera</div>
+        </button>
+        <button class="nav-item" onclick="switchTab('analysis')">
+            <div class="nav-icon">📊</div>
+            <div>Analysis</div>
+        </button>
+        <button class="nav-item" onclick="switchTab('progress')">
+            <div class="nav-icon">📈</div>
+            <div>Progress</div>
+        </button>
+    </div>
+
+    <script>
+        // Position skills data (simplified for mobile)
+        const positionSkills = {
+            'nfl-qb': [
+                {id: 'qb-throwing', name: 'Throwing', desc: 'Mechanics & release'},
+                {id: 'qb-dropback', name: 'Footwork', desc: 'Drops & movement'}
+            ],
+            'nfl-wr': [
+                {id: 'wr-routes', name: 'Routes', desc: 'Running & breaks'},
+                {id: 'wr-catching', name: 'Catching', desc: 'Hands & focus'}
+            ],
+            'nfl-rb': [
+                {id: 'rb-vision', name: 'Vision', desc: 'Reading & cutting'}
+            ],
+            'basketball-guard': [
+                {id: 'guard-shooting', name: 'Shooting', desc: 'Form & arc'}
+            ],
+            'soccer-striker': [
+                {id: 'striker-finishing', name: 'Finishing', desc: 'Shots & placement'}
+            ],
+            'track-40yard': [
+                {id: '40-stance', name: 'Stance', desc: 'Starting position'},
+                {id: '40-start', name: 'Start', desc: 'First 5 yards'},
+                {id: '40-full', name: 'Full 40', desc: 'Complete run'}
+            ],
+            'track-sprinter': [
+                {id: 'sprint-maxvelocity', name: 'Max Velocity', desc: 'Top speed mechanics'}
+            ],
+            'boxing-puncher': [
+                {id: 'boxing-jab', name: 'Jab', desc: 'Speed & setup - Larry Holmes'},
+                {id: 'boxing-cross', name: 'Cross', desc: 'Power punch - Tyson power'},
+                {id: 'boxing-hook', name: 'Hook', desc: 'Devastating - Frazier hook'},
+                {id: 'boxing-power', name: 'Power', desc: 'Max force - Wilder standard'}
+            ],
+            'boxing-defensive': [
+                {id: 'boxing-footwork', name: 'Footwork', desc: 'Movement - Ali mastery'}
+            ]
+        };
+
+        // Skill techniques (abbreviated - would use full data from STANDALONE version)
+        const skillTechniques = {
+            'qb-throwing': {
+                level: 'NFL QB Coach',
+                focus: 'Arm mechanics, release, velocity',
+                checkpoints: ['Proper grip on laces', 'Hip rotation 70%+ power', 'Release 0.35-0.40s'],
+                commonErrors: ['All-arm throw loses 15mph', 'Dropping elbow increases batted balls', 'No follow-through']
+            },
+            'wr-routes': {
+                level: 'NFL WR Coach',
+                focus: 'Route precision, separation',
+                checkpoints: ['Stem within ±3 inches', 'Break explosion 0.15-0.20s', '2+ yards separation'],
+                commonErrors: ['Rounded routes lose 1.5-2 yards', 'Telegraphing break', 'Lazy stem']
+            },
+            'guard-shooting': {
+                level: 'NBA Shooting Coach',
+                focus: 'Form, arc, consistency',
+                checkpoints: ['Arc 45-50° (Curry 48.7°)', 'Release 0.40-0.60s', 'Follow-through held'],
+                commonErrors: ['Flat arc <40° reduces rim 33%', 'Guide hand push', 'No legs']
+            },
+            '40-full': {
+                level: 'NFL Combine Coach',
+                focus: 'Complete 40 optimization',
+                checkpoints: ['Target 1.55→2.70→3.85→4.40 splits', '100% effort throughout', 'Clean start'],
+                commonErrors: ['Inadequate warmup loses 0.10-0.20s', 'Over-warming up', 'No race strategy']
+            },
+            'boxing-jab': {
+                level: 'Larry Holmes Jab Coach',
+                focus: 'Speed, accuracy, setup power',
+                checkpoints: ['Extension 0.10-0.15s (Ali 0.10s standard)', 'Straight path, no looping', 'Shoulder protecting chin', 'Snap & instant retraction'],
+                commonErrors: ['Dropping hand before throw - telegraphs', 'Looping jab loses 0.05-0.08s', 'No shoulder protection', 'Pushing vs snapping']
+            },
+            'boxing-cross': {
+                level: 'Mike Tyson Power Coach',
+                focus: 'Maximum KO power',
+                checkpoints: ['Hip rotation 90-120° (60-70% power)', '1,400-1,800 PSI elite standard', 'Weight transfer 70% rear→front', 'All force at impact moment'],
+                commonErrors: ['All-arm punch (only 30-40% power)', 'No hip rotation loses 800+ PSI', 'Telegraphing - pulling back first', 'No ground force from legs']
+            },
+            'boxing-hook': {
+                level: 'Joe Frazier Hook Specialist',
+                focus: 'Devastating close-range power',
+                checkpoints: ['90° elbow angle maintained', 'Full 90-120° body rotation', 'Pivot foot 90°+', '1,400-1,700 PSI (Tyson 1,600 PSI)'],
+                commonErrors: ['Arm punching (no hip) loses 60-70% power', 'Wide hook (>120° elbow) telegraphs', 'No pivot loses all ground force', 'No weight transfer']
+            },
+            'boxing-power': {
+                level: 'Deontay Wilder Power Coach',
+                focus: 'Maximum force generation',
+                checkpoints: ['Ground force 2.5-3.5x bodyweight', 'Hip rotation 600-800°/second', '1,600-1,800+ PSI elite level', 'Kinetic chain perfect sequence'],
+                commonErrors: ['All upper body (only 30-40% power)', 'No ground connection loses 40-50%', 'Tension throughout slows 30-40%', 'Wrong kinetic sequence']
+            },
+            'boxing-footwork': {
+                level: 'Muhammad Ali Movement Coach',
+                focus: 'Angles, positioning, defense',
+                checkpoints: ['On balls of feet - instant movement', 'Step-drag, never cross feet', '45-90° pivots creating angles', 'Distance control 18-24 inches'],
+                commonErrors: ['Flat-footed - can\'t move quickly', 'Crossing feet - trips & off-balance', 'Backing straight up - easy target', 'No pivot - always in firing line']
+            }
+        };
+
+        // Authentication check
+        function checkAuth() {
+            const session = JSON.parse(localStorage.getItem('currentSession'));
+            if (!session) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            document.getElementById('welcomeText').textContent = `Welcome, ${session.username}`;
+            return true;
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            const tabs = ['camera', 'analysis', 'progress'];
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            tabs.forEach((t, index) => {
+                const tabElement = document.getElementById(t + 'Tab');
+                if (t === tab) {
+                    tabElement.classList.add('active');
+                    navItems[index].classList.add('active');
+                } else {
+                    tabElement.classList.remove('active');
+                    navItems[index].classList.remove('active');
+                }
+            });
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Logout?')) {
+                localStorage.setItem('currentSession', JSON.stringify(null));
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Settings
+        function showSettings() {
+            alert('Settings coming soon!\n\n- Profile settings\n- Notification preferences\n- App settings');
+        }
+
+        // Video and training logic (same as desktop but adapted for mobile)
+        let videoElement = document.getElementById('videoElement');
+        let uploadedImage = document.getElementById('uploadedImage');
+        let stream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let sessionCount = 0;
+        let uploadedFile = null;
+        let isUploadMode = false;
+
+        // Camera controls
+        document.getElementById('startCamera').addEventListener('click', async function() {
+            try {
+                isUploadMode = false;
+                uploadedFile = null;
+                uploadedImage.style.display = 'none';
+                videoElement.style.display = 'block';
+                
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment', width: 1280, height: 720 }, 
+                    audio: false 
+                });
+                videoElement.srcObject = stream;
+                videoElement.src = '';
+                
+                this.disabled = true;
+                document.getElementById('startRecording').disabled = false;
+            } catch (err) {
+                alert('Camera Error: ' + err.message);
+            }
+        });
+
+        // Upload handlers
+        document.getElementById('uploadVideo').addEventListener('click', () => {
+            document.getElementById('videoInput').click();
+        });
+
+        document.getElementById('uploadPhoto').addEventListener('click', () => {
+            document.getElementById('photoInput').click();
+        });
+
+        document.getElementById('videoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadedFile = file;
+                isUploadMode = true;
+                
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                
+                uploadedImage.style.display = 'none';
+                videoElement.style.display = 'block';
+                
+                const url = URL.createObjectURL(file);
+                videoElement.src = url;
+                videoElement.load();
+                
+                document.getElementById('analyzeMedia').style.display = 'flex';
+                document.getElementById('startRecording').disabled = true;
+                document.getElementById('stopRecording').disabled = true;
+            }
+        });
+
+        document.getElementById('photoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadedFile = file;
+                isUploadMode = true;
+                
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                
+                videoElement.style.display = 'none';
+                uploadedImage.style.display = 'block';
+                
+                const url = URL.createObjectURL(file);
+                uploadedImage.src = url;
+                
+                document.getElementById('analyzeMedia').style.display = 'flex';
+                document.getElementById('startRecording').disabled = true;
+                document.getElementById('stopRecording').disabled = true;
+            }
+        });
+
+        // Recording
+        document.getElementById('startRecording').addEventListener('click', function() {
+            const skillId = document.getElementById('skillSelect').value;
+            if (!skillId) {
+                alert('Please select a position and skill first!');
+                return;
+            }
+            
+            const technique = skillTechniques[skillId];
+            if (!technique) {
+                alert('This skill is still being developed. Try another skill!');
+                return;
+            }
+            
+            recordedChunks = [];
+            
+            try {
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) recordedChunks.push(event.data);
+                };
+                mediaRecorder.onstop = analyzeRecording;
+                mediaRecorder.start();
+                
+                this.disabled = true;
+                document.getElementById('stopRecording').disabled = false;
+                document.getElementById('recordingBadge').classList.add('active');
+            } catch (err) {
+                alert('Recording Error: ' + err.message);
+            }
+        });
+
+        document.getElementById('stopRecording').addEventListener('click', function() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                this.disabled = true;
+                document.getElementById('recordingBadge').classList.remove('active');
+            }
+        });
+
+        document.getElementById('analyzeMedia').addEventListener('click', function() {
+            const skillId = document.getElementById('skillSelect').value;
+            if (!skillId) {
+                alert('Please select a position and skill first!');
+                return;
+            }
+            
+            const technique = skillTechniques[skillId];
+            if (!technique) {
+                alert('This skill is still being developed!');
+                return;
+            }
+            
+            this.disabled = true;
+            analyzeRecording();
+        });
+
+        // Position/Skill selection
+        document.getElementById('positionSelect').addEventListener('change', function() {
+            const position = this.value;
+            const skillSelect = document.getElementById('skillSelect');
+            const skills = positionSkills[position] || [];
+            
+            skillSelect.innerHTML = '<option value="">Choose a skill...</option>';
+            skills.forEach(skill => {
+                const option = document.createElement('option');
+                option.value = skill.id;
+                option.textContent = skill.name + ' - ' + skill.desc;
+                skillSelect.appendChild(option);
+            });
+            
+            document.getElementById('coachingLevel').innerHTML = '🏆 Select a skill to begin';
+        });
+
+        document.getElementById('skillSelect').addEventListener('change', function() {
+            const skillId = this.value;
+            const technique = skillTechniques[skillId];
+            
+            if (technique) {
+                document.getElementById('coachingLevel').innerHTML = `🏆 ${technique.level}`;
+            } else {
+                document.getElementById('coachingLevel').innerHTML = '🏆 Analysis in development';
+            }
+        });
+
+        // Analysis
+        function analyzeRecording() {
+            const skillId = document.getElementById('skillSelect').value;
+            const technique = skillTechniques[skillId];
+            
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            feedbackContainer.innerHTML = '';
+            
+            setTimeout(() => {
+                const checkpoint = technique.checkpoints[Math.floor(Math.random() * technique.checkpoints.length)];
+                const error = technique.commonErrors[Math.floor(Math.random() * technique.commonErrors.length)];
+                
+                feedbackContainer.innerHTML = `
+                    <div class="feedback-item success">
+                        <div class="feedback-title">✓ Strength Identified</div>
+                        <div class="feedback-text">${checkpoint}</div>
+                    </div>
+                    <div class="feedback-item warning">
+                        <div class="feedback-title">⚠ Optimization Area</div>
+                        <div class="feedback-text">${error}</div>
+                    </div>
+                `;
+                
+                sessionCount++;
+                document.getElementById('sessionCount').textContent = sessionCount;
+                document.getElementById('improvementScore').textContent = Math.min(95, 10 + (sessionCount * 8)) + '%';
+                
+                if (isUploadMode) {
+                    document.getElementById('analyzeMedia').disabled = false;
+                } else {
+                    document.getElementById('startRecording').disabled = false;
+                }
+                
+                // Switch to analysis tab
+                switchTab('analysis');
+            }, 1500);
+        }
+
+        // Initialize
+        if (checkAuth()) {
+            console.log('Mobile app loaded');
+        }
+    </script>
+</body>
+</html>

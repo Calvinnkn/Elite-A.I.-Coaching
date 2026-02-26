@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Elite Athletics Coach</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --dark-secondary: #1e293b;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-light);
+            min-height: 100vh;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 16px 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mini {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .user-info {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-icon.blue { background: rgba(37, 99, 235, 0.1); }
+        .stat-icon.green { background: rgba(16, 185, 129, 0.1); }
+        .stat-icon.orange { background: rgba(245, 158, 11, 0.1); }
+        .stat-icon.red { background: rgba(239, 68, 68, 0.1); }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--gray-light);
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        tr:hover {
+            background: var(--gray-light);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .status-badge.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+        }
+
+        .status-badge.inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .status-badge.client {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        .status-badge.admin {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid var(--primary);
+            max-width: 400px;
+        }
+
+        .toast.success {
+            border-left-color: var(--secondary);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning);
+        }
+
+        .toast-icon {
+            font-size: 24px;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .toast-message {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 12px 16px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand">
+            <div class="logo-mini">🏆</div>
+            <div class="brand-text">
+                <h1>Elite Athletics Coach - Admin Panel</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <button onclick="window.location.href='athletics-coach-STANDALONE.html'" style="padding: 8px 16px; background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; margin-right: 16px;">
+                🏃 Training Portal
+            </button>
+            <span class="admin-badge">Administrator</span>
+            <span class="user-info" id="currentUser">Admin</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon blue">👥</div>
+                </div>
+                <div class="stat-value" id="totalUsers">0</div>
+                <div class="stat-label">Total Clients</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon green">✓</div>
+                </div>
+                <div class="stat-value" id="activeUsers">0</div>
+                <div class="stat-label">Active Accounts</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon orange">⏸</div>
+                </div>
+                <div class="stat-value" id="inactiveUsers">0</div>
+                <div class="stat-label">Inactive Accounts</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon red">🔒</div>
+                </div>
+                <div class="stat-value" id="adminUsers">1</div>
+                <div class="stat-label">Administrators</div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="main-card">
+            <div class="card-header">
+                <h2 class="card-title">Client Accounts</h2>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <input type="text" id="searchInput" placeholder="🔍 Search clients..." style="padding: 10px 16px; border: 2px solid var(--border); border-radius: 8px; font-size: 14px; min-width: 250px;">
+                    <button class="btn btn-primary" onclick="openCreateModal()">
+                        <span>➕</span> Create New Client
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Sports Access</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Client</h2>
+            </div>
+
+            <form id="userForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="modalUsername" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="modalEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="modalPassword" required>
+                        <button type="button" onclick="togglePassword()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; color: #64748b;">
+                            👁️
+                        </button>
+                    </div>
+                    <small style="color: #64748b; font-size: 12px; margin-top: 4px; display: block;">Minimum 6 characters recommended</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="modalRole">
+                        <option value="client">Client</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="modalStatus">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Allowed Sports/Categories</label>
+                    <div style="background:#f1f5f9;padding:12px;border-radius:8px;margin-bottom:8px;">
+                        <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;">
+                            <input type="checkbox" id="allowAll" onchange="toggleAllSports(this)" style="width:18px;height:18px;cursor:pointer;">
+                            <strong>Allow All Sports (Recommended)</strong>
+                        </label>
+                    </div>
+                    <div id="sportCheckboxes" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:200px;overflow-y:auto;padding:8px;background:white;border:2px solid #e2e8f0;border-radius:8px;">
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="nfl" style="cursor:pointer;">
+                            <span>🏈 NFL</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="soccer" style="cursor:pointer;">
+                            <span>⚽ Soccer</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="basketball" style="cursor:pointer;">
+                            <span>🏀 Basketball</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="track" style="cursor:pointer;">
+                            <span>🏃 Track & Field</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="boxing" style="cursor:pointer;">
+                            <span>🥊 Boxing</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="power" style="cursor:pointer;">
+                            <span>⚡ Athletic Power</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                            <input type="checkbox" class="sport-check" value="fitness" style="cursor:pointer;">
+                            <span>🏋️ Strength & Fitness</span>
+                        </label>
+                    </div>
+                    <div style="margin-top:8px;font-size:12px;color:#64748b;">
+                        💡 Select specific sports this client can access, or allow all for full access.
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="saveUserBtn">Create Client</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let editingUsername = null;
+
+        // Sport permission management
+        function toggleAllSports(checkbox) {
+            const sportChecks = document.querySelectorAll('.sport-check');
+            sportChecks.forEach(check => {
+                check.checked = checkbox.checked;
+                check.disabled = checkbox.checked;
+            });
+        }
+
+        function getAllowedSports() {
+            const allowAll = document.getElementById('allowAll').checked;
+            if (allowAll) return ['all'];
+            
+            const checked = Array.from(document.querySelectorAll('.sport-check:checked'))
+                .map(cb => cb.value);
+            return checked.length > 0 ? checked : ['all'];
+        }
+
+        function setSportPermissions(allowedSports) {
+            const allowAll = document.getElementById('allowAll');
+            const sportChecks = document.querySelectorAll('.sport-check');
+            
+            if (allowedSports.includes('all')) {
+                allowAll.checked = true;
+                sportChecks.forEach(check => {
+                    check.checked = true;
+                    check.disabled = true;
+                });
+            } else {
+                allowAll.checked = false;
+                sportChecks.forEach(check => {
+                    check.checked = allowedSports.includes(check.value);
+                    check.disabled = false;
+                });
+            }
+        }
+
+        // Email Service
+        const EmailService = {
+            send: function(to, subject, body, important = false) {
+                const emails = JSON.parse(localStorage.getItem('systemEmails') || '[]');
+                const email = {
+                    from: 'Elite Athletics Coach <noreply@elitecoach.com>',
+                    to: to,
+                    subject: subject,
+                    body: body,
+                    preview: body.replace(/<[^>]*>/g, '').substring(0, 150) + '...',
+                    timestamp: new Date().toISOString(),
+                    read: false,
+                    important: important
+                };
+                emails.push(email);
+                localStorage.setItem('systemEmails', JSON.stringify(emails));
+            },
+
+            sendAccountCreated: function(email, username, tempPassword) {
+                const body = `
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                        <h2 style="color: #10b981;">✓ Account Created Successfully!</h2>
+                        <p>Hello <strong>${username}</strong>,</p>
+                        <p>Your Elite Athletics Coach account has been created successfully!</p>
+                        <div style="background: #f1f5f9; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                            <h3 style="margin-top: 0; color: #0f172a;">Your Login Credentials:</h3>
+                            <p style="margin: 8px 0;"><strong>Username:</strong> ${username}</p>
+                            <p style="margin: 8px 0;"><strong>Email:</strong> ${email}</p>
+                            <p style="margin: 8px 0;"><strong>Password:</strong> ${tempPassword}</p>
+                        </div>
+                        <p><strong>Next Steps:</strong></p>
+                        <ol>
+                            <li>Visit the login page</li>
+                            <li>Sign in with your credentials above</li>
+                            <li>Start your elite-level training!</li>
+                        </ol>
+                        <div style="margin: 24px 0;">
+                            <a href="login.html" style="display: inline-block; padding: 12px 24px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Go to Login</a>
+                        </div>
+                        <p style="color: #64748b; font-size: 14px; margin-top: 24px;"><strong>Security Note:</strong> We recommend changing your password after your first login using the "Forgot Password" feature.</p>
+                        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;">
+                        <p style="color: #64748b; font-size: 12px;">Elite Athletics Coach - Professional Performance Analysis</p>
+                    </div>
+                `;
+                this.send(email, '🎉 Welcome to Elite Athletics Coach!', body);
+            }
+        };
+
+        // Check admin authentication
+        function checkAuth() {
+            const session = JSON.parse(localStorage.getItem('currentSession'));
+            if (!session || session.role !== 'admin') {
+                window.location.href = 'login.html';
+                return false;
+            }
+            document.getElementById('currentUser').textContent = session.username;
+            return true;
+        }
+
+        // Load and display users
+        function loadUsers() {
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            let totalClients = 0;
+            let activeClients = 0;
+            let inactiveClients = 0;
+            let adminCount = 0;
+
+            for (let username in users) {
+                const user = users[username];
+                
+                // Skip showing admin in client list (optional)
+                if (user.role === 'client') {
+                    totalClients++;
+                    if (user.isActive) activeClients++;
+                    else inactiveClients++;
+                } else {
+                    adminCount++;
+                }
+
+                const row = document.createElement('tr');
+                const createdDate = new Date(user.createdAt).toLocaleDateString();
+                const allowedSports = user.allowedSports || ['all'];
+                const sportBadge = allowedSports.includes('all') ? 
+                    '<span style="background:#10b981;color:white;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;">ALL SPORTS</span>' :
+                    `<span style="background:#2563eb;color:white;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;">${allowedSports.length} ${allowedSports.length === 1 ? 'SPORT' : 'SPORTS'}</span>`;
+                
+                row.innerHTML = `
+                    <td><strong>${user.username}</strong></td>
+                    <td>${user.email}</td>
+                    <td><span class="status-badge ${user.role}">${user.role}</span></td>
+                    <td><span class="status-badge ${user.isActive ? 'active' : 'inactive'}">${user.isActive ? 'Active' : 'Inactive'}</span></td>
+                    <td>${sportBadge}</td>
+                    <td>${createdDate}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="editUser('${username}')">Edit</button>
+                            ${user.role !== 'admin' ? `
+                                <button class="btn btn-warning btn-sm" onclick="toggleUserStatus('${username}')">${user.isActive ? 'Deactivate' : 'Activate'}</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteUser('${username}')">Delete</button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            }
+
+            // Update stats
+            document.getElementById('totalUsers').textContent = totalClients;
+            document.getElementById('activeUsers').textContent = activeClients;
+            document.getElementById('inactiveUsers').textContent = inactiveClients;
+            document.getElementById('adminUsers').textContent = adminCount;
+
+            // Show empty state if no clients
+            if (totalClients === 0 && adminCount === 1) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">👥</div>
+                                <h3>No clients yet</h3>
+                                <p>Click "Create New Client" to add your first client account.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            editingUsername = null;
+            document.getElementById('modalTitle').textContent = 'Create New Client';
+            document.getElementById('saveUserBtn').textContent = 'Create Client';
+            document.getElementById('userForm').reset();
+            document.getElementById('modalRole').value = 'client';
+            document.getElementById('modalStatus').value = 'true';
+            document.getElementById('userModal').classList.add('active');
+        }
+
+        // Edit user
+        function editUser(username) {
+            const users = JSON.parse(localStorage.getItem('users'));
+            const user = users[username];
+            
+            editingUsername = username;
+            document.getElementById('modalTitle').textContent = 'Edit Client';
+            document.getElementById('saveUserBtn').textContent = 'Save Changes';
+            document.getElementById('modalUsername').value = user.username;
+            document.getElementById('modalEmail').value = user.email;
+            document.getElementById('modalPassword').value = user.password;
+            document.getElementById('modalRole').value = user.role;
+            document.getElementById('modalStatus').value = user.isActive.toString();
+            setSportPermissions(user.allowedSports || ['all']);
+            document.getElementById('userModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('userModal').classList.remove('active');
+            editingUsername = null;
+            // Reset sport permissions to all
+            document.getElementById('allowAll').checked = true;
+            toggleAllSports(document.getElementById('allowAll'));
+        }
+
+        // Save user (create or update)
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('modalUsername').value.trim();
+            const email = document.getElementById('modalEmail').value.trim();
+            const password = document.getElementById('modalPassword').value;
+            const role = document.getElementById('modalRole').value;
+            const isActive = document.getElementById('modalStatus').value === 'true';
+            const allowedSports = getAllowedSports();
+            
+            const users = JSON.parse(localStorage.getItem('users'));
+            
+            // Check if username exists (only when creating new or changing username)
+            if (!editingUsername && users[username]) {
+                showToast('error', 'Error', 'Username already exists!');
+                return;
+            }
+            
+            if (editingUsername && editingUsername !== username && users[username]) {
+                showToast('error', 'Error', 'Username already exists!');
+                return;
+            }
+            
+            // Preserve creation date
+            let createdAt = new Date().toISOString();
+            if (editingUsername && users[editingUsername]) {
+                createdAt = users[editingUsername].createdAt;
+            }
+            
+            // If editing and username changed, remove old username
+            if (editingUsername && editingUsername !== username) {
+                delete users[editingUsername];
+            }
+            
+            // Save user
+            users[username] = {
+                username: username,
+                email: email,
+                password: password,
+                role: role,
+                isActive: isActive,
+                allowedSports: allowedSports,
+                createdAt: createdAt
+            };
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Send welcome email if creating new client
+            if (!editingUsername && role === 'client') {
+                EmailService.sendAccountCreated(email, username, password);
+            }
+            
+            // If admin changed their own username, update session
+            const session = JSON.parse(localStorage.getItem('currentSession'));
+            if (session && session.username === editingUsername && editingUsername !== username) {
+                session.username = username;
+                session.email = email;
+                localStorage.setItem('currentSession', JSON.stringify(session));
+                document.getElementById('currentUser').textContent = username;
+            }
+            
+            closeModal();
+            loadUsers();
+            
+            const action = editingUsername ? 'updated' : 'created';
+            showToast('success', 'Success', `Client ${action} successfully!`);
+        });
+
+        // Toggle user status
+        function toggleUserStatus(username) {
+            const users = JSON.parse(localStorage.getItem('users'));
+            const newStatus = !users[username].isActive;
+            users[username].isActive = newStatus;
+            localStorage.setItem('users', JSON.stringify(users));
+            loadUsers();
+            
+            const action = newStatus ? 'activated' : 'deactivated';
+            showToast('success', 'Status Changed', `Client ${username} ${action} successfully!`);
+        }
+
+        // Delete user
+        function deleteUser(username) {
+            if (confirm(`Are you sure you want to delete client "${username}"?\n\nThis action cannot be undone.`)) {
+                const users = JSON.parse(localStorage.getItem('users'));
+                delete users[username];
+                localStorage.setItem('users', JSON.stringify(users));
+                loadUsers();
+                showToast('success', 'Deleted', `Client ${username} deleted successfully!`);
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.setItem('currentSession', JSON.stringify(null));
+            window.location.href = 'login.html';
+        }
+
+        // Close modal on outside click
+        document.getElementById('userModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('modalPassword');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            } else {
+                passwordInput.type = 'password';
+            }
+        }
+
+        // Search/Filter clients
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#usersTableBody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Toast notification system
+        function showToast(type, title, message) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '✓',
+                error: '✗',
+                warning: '⚠',
+                info: 'ℹ'
+            };
+            
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type] || icons.info}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize
+        if (checkAuth()) {
+            loadUsers();
+        }
+    </script>
+</body>
+</html>
